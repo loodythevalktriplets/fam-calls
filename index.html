@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fam Calls — Demo</title>
+<style>
+:root{--gold:#f5c451;--gold2:#ffdf86;--bg:#090909;--panel:#171717;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30210a 0,#101010 36%,#070707 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 16px;text-align:center;border-bottom:1px solid #493817}
+.logo{font-weight:1000;letter-spacing:2px;font-size:clamp(28px,6vw,44px);line-height:1.05;text-shadow:0 2px 18px #b77a16}
+.logo span{color:var(--gold)}.sub{color:#d4c49e;font-size:12px;letter-spacing:3px;margin-top:8px}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 42px}
+.notice{border:1px solid #695020;background:#211a0d;color:#f6dfaa;border-radius:13px;padding:11px 13px;font-size:13px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#2c210d,#17130c 60%,#30200b);border:1px solid #9b7028;border-radius:20px;padding:20px;text-align:center;box-shadow:0 12px 40px #0008}
+.crown{font-size:36px}.rank{color:var(--gold2);font-weight:900;letter-spacing:2px;font-size:12px}.hero h1{margin:5px 0;color:var(--gold);font-size:34px}.score{color:#e9d8ad;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{background:#151515;border:1px solid #38302a;border-radius:17px;padding:16px}
+.card h2{font-size:17px;margin:0 0 12px}.person{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #302a22}
+.person:last-child{border:0}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f5c451,#75460d);color:#17100a;font-weight:900}
+.person small{display:block;color:var(--muted);font-size:12px}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#292929;color:#ddd;border:1px solid #555}
+.pill.ai{color:#b9d5ff;border-color:#45618c}.pill.real{color:#b9efc4;border-color:#3d8050}
+button{border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(135deg,#ffdc7c,#c58a20);color:#171006;font-weight:800;cursor:pointer}
+button.secondary{background:#282828;color:#fff;border:1px solid #555}button:active{transform:scale(.98)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,textarea{width:100%;background:#0b0b0b;border:1px solid #51442e;border-radius:10px;padding:11px;color:white;font:inherit}
+.chatlog{height:170px;overflow:auto;background:#0b0b0b;border:1px solid #38302a;border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+.msg{padding:7px 9px;background:#252019;border-radius:9px;margin:5px 0;max-width:90%}.mine{margin-left:auto;background:#493514}
+.status{color:#d8c28f;font-size:12px;min-height:18px;margin-top:9px}
+footer{text-align:center;color:#888;font-size:11px;padding:18px}
+</style></head>
+<body>
+<header><div class="logo">FAMOUS <span>CALLS</span></div><div class="sub">POPULARITY • PEOPLE • CONNECTIONS</div></header>
+<main class="wrap">
+<div class="notice">DEMO MODE — chat and calls are simulated. No real celebrities are connected, and no real calls are placed.</div>
+<section class="hero"><div class="crown">👑</div><div class="rank">#1 MOST POPULAR</div><h1>LOODY</h1><div class="score">⭐ 9,999,999 fame points · Most Famous</div></section>
+<div class="grid">
+<section class="card"><h2>🏆 Popularity leaderboard</h2>
+<div class="person"><div class="avatar">L</div><div style="flex:1"><b>Loody</b><small>#1 · 9,999,999 points</small></div><span class="pill">YOU</span></div>
+<div class="person"><div class="avatar">A</div><div style="flex:1"><b>Alex Star</b><small>#2 · 820,000 points</small></div><span class="pill ai">AI DEMO</span></div>
+<div class="person"><div class="avatar">M</div><div style="flex:1"><b>Mia Music</b><small>#3 · 610,000 points</small></div><span class="pill ai">AI DEMO</span></div>
+<div class="person"><div class="avatar">J</div><div style="flex:1"><b>Jordan Live</b><small>#4 · 480,000 points</small></div><span class="pill real">REAL PROFILE</span></div>
+</section>
+<section class="card"><h2>🔎 Find a famous profile</h2><input id="search" placeholder="Search a name…" oninput="searchPeople()"><div id="results" class="status">Try Loody, Alex Star, Mia Music or Jordan Live.</div></section>
+<section class="card"><h2>💬 Chat demo</h2><div class="pill ai">AI DEMO PROFILE</div><div class="chatlog" id="chatlog"><div class="msg">Alex Star: Hey! Welcome to the Fam Calls demo.</div></div><input id="message" placeholder="Write a message…" onkeydown="if(event.key==='Enter')sendMessage()"><div class="actions"><button onclick="sendMessage()">Send message</button></div><div class="status" id="chatstatus"></div></section>
+<section class="card"><h2>📞 Call demo</h2><p style="color:#bbb;font-size:13px">Try a simulated call with Alex Star. This does not connect to a real person.</p><div class="actions"><button onclick="startCall()">Start demo call</button><button class="secondary" onclick="endCall()">End call</button></div><div class="status" id="callstatus">Call not started.</div></section>
+</div>
+</main><footer>Fam Calls · Concept demo · Fictional profiles are labelled AI demo.</footer>
+<script>
+const people=[{name:"Loody",kind:"Your profile",rank:1},{name:"Alex Star",kind:"AI demo",rank:2},{name:"Mia Music",kind:"AI demo",rank:3},{name:"Jordan Live",kind:"Real-profile placeholder",rank:4}];
+function searchPeople(){let q=document.getElementById('search').value.toLowerCase();let found=people.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('results').innerHTML=found.length?found.map(p=>`<div class="person"><div class="avatar">${p.name[0]}</div><div><b>${p.name}</b><small>#${p.rank} · ${p.kind}</small></div></div>`).join(''):'No profile found in this demo.'}
+function sendMessage(){let input=document.getElementById('message'),v=input.value.trim();if(!v)return;let log=document.getElementById('chatlog');log.innerHTML+=`<div class="msg mine">You: ${escapeHtml(v)}</div>`;input.value='';log.scrollTop=log.scrollHeight;document.getElementById('chatstatus').textContent='Message sent in demo.';setTimeout(()=>{log.innerHTML+='<div class="msg">Alex Star (AI demo): Thanks for your message! This is a sample reply.</div>';log.scrollTop=log.scrollHeight},900)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function startCall(){document.getElementById('callstatus').textContent='🔔 Demo call connecting… (simulated)';setTimeout(()=>{document.getElementById('callstatus').textContent='🟢 Demo call connected to Alex Star (AI demo). No microphone or real call is used.'},700)}
+function endCall(){document.getElementById('callstatus').textContent='Call ended.'}
+</script></body></html>
